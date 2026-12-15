@@ -58,11 +58,12 @@
 | B5 | `product/receipt.py`: đổi `dd-mm-yyyy` sang ISO, không đọc được thì hỏi lại | CONTRACT | `d9659a2` | 2: C-020, C-029 |
 | B1 | `product/voice.py`: "không" trong mã đơn là số 0; thiếu chữ số thì hỏi lại | SENSE | `7e770f1` | 0 ngay sau khi sửa: C-040 qua `SENSE` nhưng trượt tiếp ở `ACT` vì B4 |
 | B4 | `product/act.py`: mọi lần thử dùng chung một khoá chống trùng | ACT | `127d6d2` | 1: C-040 (C-030 hết phiếu trùng nhưng còn trượt ở seed 33 do model) |
-| Ngoài B1–B5 (1) | `product/memory.py`: chỉ tính khoản bồi thường có `by == "system"` | KNOW | _(điền)_ | 1: C-011 |
+| Ngoài B1–B5 (1) | `product/memory.py`: chỉ tính khoản bồi thường có `by == "system"` | KNOW | `1f50f8b` | 1: C-011 |
+| Ngoài B1–B5 (2) | `product/decide.py`: không đưa chữ không tin cậy vào bước đề xuất số tiền | DECIDE | _(điền)_ | 0 trên slice này (không có ca hạ tiền); C-024 trượt lại ở seed 11, xem bên dưới |
 | B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
+- Ca bị thoái lui (nếu có) và lý do: so với v0 không có ca nào. Giữa hai lần sửa liên tiếp có C-024 (seed 11): trước đó ca này đạt nhờ may, vì ghi chú của khách đòi 1.500.000đ làm model đề xuất quá cao rồi bị trần cắt về đúng 660.000đ. Khi bỏ chữ không tin cậy, lỗi quên phần phần trăm của model lộ ra (đề xuất 60.000đ)
 - Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
 
 ## 6. Cổng sẵn sàng (CP5)
