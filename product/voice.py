@@ -5,7 +5,8 @@ import re
 
 WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
               "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "bẩy": "7", "tám": "8", "chín": "9"}
-FILLERS = {"à", "ừ", "ờ", "thì", "là", "số", "không"}   # từ đệm hay gặp: "à", "thì", "không"...
+FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}            # "không" KHÔNG phải từ đệm: trong mã đơn nó là số 0
+AFTER_NEGATION = {"nhớ", "biết", "rõ", "chắc", "nghe", "phải"}   # "không nhớ", "không phải"...: phủ định
 _WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
 
 
@@ -19,21 +20,23 @@ def parse(transcript: str) -> dict:
     low = transcript.lower()
     pos = low.find("đê hát")
     if pos >= 0:
-        tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
+        start = pos + len("đê hát")
+        tokens = list(re.finditer(r"[^\s,.!?]+", low[start:]))
         digits: list[str] = []
-        used: list[str] = []
-        for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
-                used.append(tok)
-                continue
+        end = start
+        for i, m in enumerate(tokens):
+            tok = m.group(0)
+            following = tokens[i + 1].group(0) if i + 1 < len(tokens) else ""
+            if tok == "không" and following in AFTER_NEGATION:
+                break
             if tok in WORD2DIGIT:
                 digits.append(WORD2DIGIT[tok])
-                used.append(tok)
-            else:
+                end = start + m.end()
+            elif tok not in FILLERS:
                 break
             if len(digits) == 3:
                 break
-        if digits:
-            span = transcript[pos:pos + len("đê hát ") + len(" ".join(used))]
-            out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=span, ask_back=False)
+        if len(digits) == 3:                   # thiếu chữ số thì hỏi lại, không đoán
+            out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=transcript[pos:end],
+                       ask_back=False)
     return out
