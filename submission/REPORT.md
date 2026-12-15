@@ -40,13 +40,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 3 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 24 | _(điền)_ | _(điền)_ |
+| DECIDE | 34 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `KNOW`. Có theo: tính theo số lượt / chi phí sửa thì `KNOW` = 24/2 = 12, cao hơn `DECIDE` = 34/3 ≈ 11,3, `CONTRACT` = 9/1 = 9 và `SENSE` = 3/1 = 3. `DECIDE` nhiều lượt nhất nhưng đắt hơn. Hai nhãn đầu rất sát nhau, nên thứ tự này phụ thuộc vào chi phí sửa ước lượng trong `data/fix_cost.json`
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
