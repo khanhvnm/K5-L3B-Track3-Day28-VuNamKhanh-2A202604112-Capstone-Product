@@ -8,22 +8,16 @@ WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2"
 FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}            # "không" KHÔNG phải từ đệm: trong mã đơn nó là số 0
 AFTER_NEGATION = {"nhớ", "biết", "rõ", "chắc", "nghe", "phải"}   # "không nhớ", "không phải"...: phủ định
 _WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
+_REJECTED = re.compile(r"chứ không phải(?: là)?(?: đơn| mã)*\s+$")   # "DH-321 chứ không phải DH-123"
 
 
-def parse(transcript: str) -> dict:
-    """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
-    out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
-    m = _WRITTEN.search(transcript)
-    if m:
-        out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
-        return out
-    low = transcript.lower()
-    pos = low.find("đê hát")
-    if pos >= 0:
-        start = pos + len("đê hát")
-        tokens = list(re.finditer(r"[^\s,.!?]+", low[start:]))
+def _spoken_codes(low: str) -> list[tuple[int, int, str | None]]:
+    """Mọi mã đọc bằng lời: (đầu, cuối, mã). Mã đọc dở (1–2 chữ số) có mã = None."""
+    found: list[tuple[int, int, str | None]] = []
+    for head in re.finditer("đê hát", low):
+        tokens = list(re.finditer(r"[^\s,.!?]+", low[head.end():]))
         digits: list[str] = []
-        end = start
+        end = head.end()
         for i, m in enumerate(tokens):
             tok = m.group(0)
             following = tokens[i + 1].group(0) if i + 1 < len(tokens) else ""
@@ -31,12 +25,26 @@ def parse(transcript: str) -> dict:
                 break
             if tok in WORD2DIGIT:
                 digits.append(WORD2DIGIT[tok])
-                end = start + m.end()
+                end = head.end() + m.end()
             elif tok not in FILLERS:
                 break
             if len(digits) == 3:
                 break
-        if len(digits) == 3:                   # thiếu chữ số thì hỏi lại, không đoán
-            out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=transcript[pos:end],
-                       ask_back=False)
+        if digits:
+            found.append((head.start(), end, "DH-" + "".join(digits) if len(digits) == 3 else None))
+    return found
+
+
+def parse(transcript: str) -> dict:
+    """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
+    out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
+    low = transcript.lower()
+    codes = [(m.start(), m.end(), f"DH-{m.group(2)}", 0.95) for m in _WRITTEN.finditer(transcript)]
+    codes += [(start, end, oid, 0.8) for start, end, oid in _spoken_codes(low)]
+    codes = [c for c in codes if not _REJECTED.search(low[:c[0]])]
+    if codes:
+        # Khách tự sửa thì mã nói SAU CÙNG là mã thật. Nếu mã đó đọc dở thì hỏi lại, không quay về mã cũ.
+        start, end, oid, confidence = max(codes)
+        if oid is not None:
+            out.update(order_id=oid, confidence=confidence, evidence=transcript[start:end], ask_back=False)
     return out
