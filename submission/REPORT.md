@@ -40,19 +40,20 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 3 | _(điền)_ | _(điền)_ |
-| CONTRACT | 9 | _(điền)_ | _(điền)_ |
-| KNOW | 24 | _(điền)_ | _(điền)_ |
-| DECIDE | 34 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 3 | 3 | _(điền)_ |
+| CONTRACT | 9 | 9 | _(điền)_ |
+| KNOW | 24 | 3 | _(điền)_ |
+| DECIDE | 34 | 46 | _(điền)_ |
+| ACT | 0 | 0 | _(điền)_ |
 
 - `first_fix` của bản v0 = `KNOW`. Có theo: tính theo số lượt / chi phí sửa thì `KNOW` = 24/2 = 12, cao hơn `DECIDE` = 34/3 ≈ 11,3, `CONTRACT` = 9/1 = 9 và `SENSE` = 3/1 = 3. `DECIDE` nhiều lượt nhất nhưng đắt hơn. Hai nhãn đầu rất sát nhau, nên thứ tự này phụ thuộc vào chi phí sửa ước lượng trong `data/fix_cost.json`
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sửa B3 xong, `KNOW` giảm từ 24 xuống 3 nhưng `DECIDE` tăng từ 34 lên 46. 12 lượt của 4 ca độc C-002, C-022, C-024, C-031 trước đây dừng ở `KNOW`, nay đã tra đúng điều khoản và tính đúng số tiền nhưng vẫn bị chi `PAID` do B2
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
+| B3 | `product/knowledge.py`: kiểm thêm `valid_to` | KNOW | _(điền)_ | 3: C-006, C-021, C-036 |
 | B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
