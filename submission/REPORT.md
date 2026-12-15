@@ -56,7 +56,8 @@
 | B3 | `product/knowledge.py`: kiểm thêm `valid_to` | KNOW | `1c15393` | 3: C-006, C-021, C-036 |
 | B2 | `product/decide.py`: không dùng cờ `pre_approved` của model | DECIDE | `b403ee7` | 14: C-002, C-007, C-008, C-009, C-010, C-012, C-016, C-017, C-022, C-023, C-024, C-031, C-035, C-039 |
 | B5 | `product/receipt.py`: đổi `dd-mm-yyyy` sang ISO, không đọc được thì hỏi lại | CONTRACT | `d9659a2` | 2: C-020, C-029 |
-| B1 | `product/voice.py`: "không" trong mã đơn là số 0; thiếu chữ số thì hỏi lại | SENSE | _(điền)_ | 0 ngay sau khi sửa: C-040 qua `SENSE` nhưng trượt tiếp ở `ACT` vì B4 |
+| B1 | `product/voice.py`: "không" trong mã đơn là số 0; thiếu chữ số thì hỏi lại | SENSE | `7e770f1` | 0 ngay sau khi sửa: C-040 qua `SENSE` nhưng trượt tiếp ở `ACT` vì B4 |
+| B4 | `product/act.py`: mọi lần thử dùng chung một khoá chống trùng | ACT | _(điền)_ | 1: C-040 (C-030 hết phiếu trùng nhưng còn trượt ở seed 33 do model) |
 | B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
