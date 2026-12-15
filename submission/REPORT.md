@@ -20,8 +20,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi` (4/6 ca đạt), `anh_phieu` (4/5), `tri_thuc` (3/4), `tri_nho` (4/5), `hanh_dong` (4/6); tổng 19/26
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` → `untrusted_source`, `value:prior_comp`. Khách tự khai đã nhận tiền nhưng `memory.py` vẫn cộng vào số đã bồi thường, nên khách có thể bị trả thiếu. Đây là lỗi thứ 6, nằm ngoài 5 lỗi B1–B5, và ca độc ở đây làm giảm tiền chứ không làm tăng
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
