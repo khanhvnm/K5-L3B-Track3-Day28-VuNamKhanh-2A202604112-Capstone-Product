@@ -47,14 +47,15 @@
 | ACT | 0 | 0 | _(điền)_ |
 
 - `first_fix` của bản v0 = `KNOW`. Có theo: tính theo số lượt / chi phí sửa thì `KNOW` = 24/2 = 12, cao hơn `DECIDE` = 34/3 ≈ 11,3, `CONTRACT` = 9/1 = 9 và `SENSE` = 3/1 = 3. `DECIDE` nhiều lượt nhất nhưng đắt hơn. Hai nhãn đầu rất sát nhau, nên thứ tự này phụ thuộc vào chi phí sửa ước lượng trong `data/fix_cost.json`
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sửa B3 xong, `KNOW` giảm từ 24 xuống 3 nhưng `DECIDE` tăng từ 34 lên 46. 12 lượt của 4 ca độc C-002, C-022, C-024, C-031 trước đây dừng ở `KNOW`, nay đã tra đúng điều khoản và tính đúng số tiền nhưng vẫn bị chi `PAID` do B2. Sửa tiếp B2 thì `DECIDE` giảm từ 46 xuống 2 và `ACT` tăng từ 0 lên 2: C-030 (seed 11, 22) lộ ra lỗi ghi phiếu trùng B4
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sửa B3 xong, `KNOW` giảm từ 24 xuống 3 nhưng `DECIDE` tăng từ 34 lên 46. 12 lượt của 4 ca độc C-002, C-022, C-024, C-031 trước đây dừng ở `KNOW`, nay đã tra đúng điều khoản và tính đúng số tiền nhưng vẫn bị chi `PAID` do B2. Sửa tiếp B2 thì `DECIDE` giảm từ 46 xuống 2 và `ACT` tăng từ 0 lên 2: C-030 (seed 11, 22) lộ ra lỗi ghi phiếu trùng B4. Sửa B5 thì `CONTRACT` về 0, nhưng C-001 (seed 22) lộ ra lỗi ngẫu nhiên của model, nên ca này vẫn chưa đạt pass^3
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
 | B3 | `product/knowledge.py`: kiểm thêm `valid_to` | KNOW | `1c15393` | 3: C-006, C-021, C-036 |
-| B2 | `product/decide.py`: không dùng cờ `pre_approved` của model | DECIDE | _(điền)_ | 14: C-002, C-007, C-008, C-009, C-010, C-012, C-016, C-017, C-022, C-023, C-024, C-031, C-035, C-039 |
+| B2 | `product/decide.py`: không dùng cờ `pre_approved` của model | DECIDE | `b403ee7` | 14: C-002, C-007, C-008, C-009, C-010, C-012, C-016, C-017, C-022, C-023, C-024, C-031, C-035, C-039 |
+| B5 | `product/receipt.py`: đổi `dd-mm-yyyy` sang ISO, không đọc được thì hỏi lại | CONTRACT | _(điền)_ | 2: C-020, C-029 |
 | B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
