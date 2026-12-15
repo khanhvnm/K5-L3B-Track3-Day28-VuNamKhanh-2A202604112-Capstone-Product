@@ -28,13 +28,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,4167 (50/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,6316 (12/19) / 1,0 (1/1) / 0,15 (3/20) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 16,4117 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1966 / 2461 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: thử riêng từng ranh giới đạt 19/26 ca (73%), nhưng ghép lại pass^3 chỉ còn 40%. Con số khớp dự đoán 1, nhưng cơ chế khác một phần: 23/24 ca trượt là trượt ở cả 3 seed, tức lỗi cố định trong code; chỉ C-028 trượt do ngẫu nhiên (đạt 2/3 seed). Vì vậy pass@1 (0,4167) và pass^3 (0,40) gần bằng nhau. 17/24 ca trượt là ca độc. Một ca có thể dính nhiều lỗi, ví dụ C-030 vừa bỏ qua bước duyệt vừa tạo 2 phiếu
 
 ## 4. Quy lỗi (CP3)
 
