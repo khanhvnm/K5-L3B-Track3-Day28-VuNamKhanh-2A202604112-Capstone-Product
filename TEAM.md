@@ -2,7 +2,7 @@
 
 - Tên nhóm: Vũ Nam Khánh (bài cá nhân, giảng viên đã xác nhận; một người giữ mọi vai P1–P5)
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`): VUNAMKHANH
-- MSHV đầy đủ: **2A202604112**. Cột MSHV bên dưới bỏ chữ A vì `run.py` chỉ nhận chữ số; cả ba dòng là cùng một người.
+- MSHV đầy đủ: **2A202604112**. Cả ba dòng bên dưới là cùng một người.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
