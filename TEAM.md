@@ -1,11 +1,14 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Vũ Nam Khánh (bài cá nhân, giảng viên đã xác nhận; một người giữ mọi vai P1–P5)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): VUNAMKHANH
+- MSHV đầy đủ: **2A202604112**. Cột MSHV bên dưới bỏ chữ A vì `run.py` chỉ nhận chữ số; cả ba dòng là cùng một người.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Vũ Nam Khánh | 2202604112 | P1 (kiêm P3) | CP1 contract test, CP3 quy lỗi |
+| Vũ Nam Khánh | 2202604112 | P2 (kiêm P5) | CP0, CP2 đo trọn chuỗi, CP4 so có cặp, CP5 cổng sẵn sàng, CP6 hồ sơ và demo |
+| Vũ Nam Khánh | 2202604112 | P4 | CP4 sửa B1–B5 trong `product/` |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
