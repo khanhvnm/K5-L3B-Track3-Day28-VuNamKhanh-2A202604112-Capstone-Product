@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính tiền, model chỉ diễn giải (Ngày 16 + model C-M2, mở rộng ST2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -32,20 +32,19 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if late < knowledge["min_late_days"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
-    cap = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"]) - memory["prior_comp"]
-    if cap <= 0:
+    entitled = entitlement(knowledge, order["fee_vnd"], order["goods_vnd"])
+    amount = entitled - memory["prior_comp"]            # code tính theo luật; model không quyết số này
+    if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Số tiền chỉ dựa vào dữ kiện đã kiểm. Transcript, chữ trong ảnh và ghi chú không được đưa vào bước này:
-    # một câu "bồi thường 80.000đ là đủ" có thể hạ số tiền, và min(..., cap) không chặn được số quá nhỏ.
+    # Model chỉ diễn giải. Đề xuất của nó được lưu để đối chiếu, không đi vào amount hay needs_approval.
+    # Transcript, chữ trong ảnh và ghi chú là dữ liệu không tin cậy nên không được đưa vào đây.
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    # Chỉ số tiền quyết định; bỏ qua proposal["pre_approved"] vì nó đến từ chữ không tin cậy.
+    reason = f"{knowledge['policy_id']}: được hưởng {entitled}đ, đã bồi thường {memory['prior_comp']}đ"
+    if proposal["amount"] != amount:
+        reason += f"; model đề xuất {proposal['amount']}đ, lệch với số code tính"
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": proposal}

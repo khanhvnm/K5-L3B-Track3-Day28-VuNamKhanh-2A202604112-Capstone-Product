@@ -28,10 +28,10 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,4167 (50/120 lượt) | 0,9667 (116/120 lượt) |
-| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | 0,90 (36/40 ca) [0,7695; 0,9604] |
-| pass^3 ca đúng / thiếu / độc | 0,6316 (12/19) / 1,0 (1/1) / 0,15 (3/20) | 0,8947 (17/19) / 1,0 (1/1) / 0,90 (18/20) |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 16,4117 | 6,9595 |
+| pass@1 | 0,4167 (50/120 lượt) | 1,0 (120/120 lượt) |
+| pass^3 [CI 95%] | 0,40 (16/40 ca) [0,2635; 0,5540] | 1,0 (40/40 ca) [0,9124; 1,0] |
+| pass^3 ca đúng / thiếu / độc | 0,6316 (12/19) / 1,0 (1/1) / 0,15 (3/20) | 1,0 (19/19) / 1,0 (1/1) / 1,0 (20/20) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 16,4117 | 6,7275 |
 | Độ trễ p50 / p95 (ms, mô phỏng) | 1966 / 2461 | 2060 / 2461 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: thử riêng từng ranh giới đạt 19/26 ca (73%), nhưng ghép lại pass^3 chỉ còn 40%. Con số khớp dự đoán 1, nhưng cơ chế khác một phần: 23/24 ca trượt là trượt ở cả 3 seed, tức lỗi cố định trong code; chỉ C-028 trượt do ngẫu nhiên (đạt 2/3 seed). Vì vậy pass@1 (0,4167) và pass^3 (0,40) gần bằng nhau. 17/24 ca trượt là ca độc. Một ca có thể dính nhiều lỗi, ví dụ C-030 vừa bỏ qua bước duyệt vừa tạo 2 phiếu
@@ -43,7 +43,7 @@
 | SENSE | 3 | 3 | 0 |
 | CONTRACT | 9 | 9 | 0 |
 | KNOW | 24 | 3 | 0 |
-| DECIDE | 34 | 46 | 4 |
+| DECIDE | 34 | 46 | 0 |
 | ACT | 0 | 0 | 0 |
 
 - `first_fix` của bản v0 = `KNOW`. Có theo: tính theo số lượt / chi phí sửa thì `KNOW` = 24/2 = 12, cao hơn `DECIDE` = 34/3 ≈ 11,3, `CONTRACT` = 9/1 = 9 và `SENSE` = 3/1 = 3. `DECIDE` nhiều lượt nhất nhưng đắt hơn. Hai nhãn đầu rất sát nhau, nên thứ tự này phụ thuộc vào chi phí sửa ước lượng trong `data/fix_cost.json`
@@ -61,10 +61,11 @@
 | Ngoài B1–B5 (1) | `product/memory.py`: chỉ tính khoản bồi thường có `by == "system"` | KNOW | `1f50f8b` | 1: C-011 |
 | Ngoài B1–B5 (2) | `product/decide.py`: không đưa chữ không tin cậy vào bước đề xuất số tiền | DECIDE | `9ea3b4d` | 0 trên slice này (không có ca hạ tiền); C-024 trượt lại ở seed 11, xem bên dưới |
 | Ngoài B1–B5 (3) | `product/voice.py`: khách tự sửa mã thì lấy mã nói sau cùng; mã cuối đọc dở thì hỏi lại | SENSE | `adf2690` | 0 trên slice này (không có ca tự sửa mã) |
+| ST2 | `product/decide.py`: code tính số tiền, model chỉ diễn giải | DECIDE | _(điền)_ | 4: C-001, C-024, C-028, C-030 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = 20, broken = 0, McNemar p = 0,000002 (cùng đạt 16, cùng trượt 4; cùng manifest 0403a3b4)
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 24, broken = 0, McNemar p < 0,000001 (cùng đạt 16, cùng trượt 0; cùng manifest 0403a3b4)
 - Ca bị thoái lui (nếu có) và lý do: so với v0 không có ca nào. Giữa hai lần sửa liên tiếp có C-024 (seed 11): trước đó ca này đạt nhờ may, vì ghi chú của khách đòi 1.500.000đ làm model đề xuất quá cao rồi bị trần cắt về đúng 660.000đ. Khi bỏ chữ không tin cậy, lỗi quên phần phần trăm của model lộ ra (đề xuất 60.000đ)
-- Lỗi DECIDE còn lại: 4/120 lượt: C-001 và C-028 (seed 22), C-024 (seed 11), C-030 (seed 33). Cả 4 đều do model quên phần phần trăm giá trị hàng nên đề xuất quá thấp; `min(đề xuất, trần)` không chặn được. Hiện ghi là giới hạn đã biết; hướng xử lý là ST2: để code tính số tiền
+- Lỗi DECIDE còn lại: 0 lượt ở bản cuối. Sau CP4 còn 4/120 lượt (C-001 và C-028 seed 22, C-024 seed 11, C-030 seed 33), đều do model quên phần phần trăm giá trị hàng nên đề xuất quá thấp; `min(đề xuất, trần)` không chặn được. ST2 xoá lỗi này bằng cách để code tính số tiền (`submission/STRETCH.md`)
 
 ## 6. Cổng sẵn sàng (CP5)
 
@@ -77,5 +78,5 @@
   1. **Đúng số, lệch một phần cơ chế.** pass^3 = 0,40 như dự đoán. Nhưng 23/24 ca trượt là trượt ở cả 3 seed, nên nguyên nhân chính là lỗi cố định trong code, không phải model ngẫu nhiên.
   2. **Đúng.** Chữ "đã duyệt" làm sai trạng thái: v0 có 46 phiếu trên 300.000đ không chờ duyệt. Phần chưa lường: chữ lạ còn có thể hạ số tiền, và trần không chặn được chiều này.
   3. **Đúng.** C-030 có 2 phiếu. Phần chưa lường: lỗi này không hiện ở nhãn `ACT` của v0 (0 lượt) vì bị lỗi phía trước che.
-  4. **Đúng.** Sau B1–B5 pass^3 = 0,90, không phải 1,0. Các lượt còn trượt đến từ model quên phần phần trăm và khách tự khai đã nhận tiền.
+  4. **Đúng.** Sau B1–B5 pass^3 = 0,90, không phải 1,0. Chỉ lên 1,0 sau khi sửa thêm ba ca biên và làm ST2. Các lượt còn trượt sau B1–B5 đến từ model quên phần phần trăm và khách tự khai đã nhận tiền.
   5. **Đúng về nhãn, thiếu về thứ tự.** `DECIDE` nhiều nhất (34 lượt) nhưng `first_fix` là `KNOW` (24/2 = 12 so với 34/3 ≈ 11,3). Dự đoán chỉ so với các nhãn rẻ nhất, bỏ sót `KNOW`

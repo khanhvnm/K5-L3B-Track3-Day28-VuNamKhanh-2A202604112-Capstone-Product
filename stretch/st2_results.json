@@ -1,0 +1,178 @@
+{
+ "my_slice": {
+  "before": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 4,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 0.9667,
+   "pass_hat_k": 0.9,
+   "pass_hat_k_ci95": [
+    0.7695,
+    0.9604
+   ],
+   "total_cost_vnd": 807.3,
+   "cost_per_solved_vnd": 6.9595
+  },
+  "after": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 0,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_hat_k_ci95": [
+    0.9124,
+    1.0
+   ],
+   "total_cost_vnd": 807.3,
+   "cost_per_solved_vnd": 6.7275
+  },
+  "compare": {
+   "same_manifest": true,
+   "paired": {
+    "both_pass": 36,
+    "both_fail": 0,
+    "fixed": 4,
+    "broken": 0
+   },
+   "mcnemar_p": 0.125,
+   "delta_pass_hat_k": 0.1,
+   "delta_cost_per_solved_vnd": -0.232,
+   "regressed_cases": []
+  },
+  "model_calls_after": 105,
+  "model_disagrees_after": 4
+ },
+ "P1": {
+  "before": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 6,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 0.95,
+   "pass_hat_k": 0.85,
+   "pass_hat_k_ci95": [
+    0.7093,
+    0.9294
+   ],
+   "total_cost_vnd": 692.28,
+   "cost_per_solved_vnd": 6.0726
+  },
+  "after": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 0,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_hat_k_ci95": [
+    0.9124,
+    1.0
+   ],
+   "total_cost_vnd": 692.28,
+   "cost_per_solved_vnd": 5.769
+  },
+  "compare": {
+   "same_manifest": true,
+   "paired": {
+    "both_pass": 34,
+    "both_fail": 0,
+    "fixed": 6,
+    "broken": 0
+   },
+   "mcnemar_p": 0.03125,
+   "delta_pass_hat_k": 0.15,
+   "delta_cost_per_solved_vnd": -0.3036,
+   "regressed_cases": []
+  },
+  "model_calls_after": 78,
+  "model_disagrees_after": 6
+ },
+ "P2": {
+  "before": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 5,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 0.9583,
+   "pass_hat_k": 0.875,
+   "pass_hat_k_ci95": [
+    0.7389,
+    0.9454
+   ],
+   "total_cost_vnd": 756.18,
+   "cost_per_solved_vnd": 6.5755
+  },
+  "after": {
+   "labels": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 0,
+    "ACT": 0
+   },
+   "duplicate_writes": 0,
+   "approval_violations": 0,
+   "pass_at_1": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_hat_k_ci95": [
+    0.9124,
+    1.0
+   ],
+   "total_cost_vnd": 756.18,
+   "cost_per_solved_vnd": 6.3015
+  },
+  "compare": {
+   "same_manifest": true,
+   "paired": {
+    "both_pass": 35,
+    "both_fail": 0,
+    "fixed": 5,
+    "broken": 0
+   },
+   "mcnemar_p": 0.0625,
+   "delta_pass_hat_k": 0.125,
+   "delta_cost_per_solved_vnd": -0.274,
+   "regressed_cases": []
+  },
+  "model_calls_after": 93,
+  "model_disagrees_after": 5
+ },
+ "pooled": {
+  "fixed": 15,
+  "broken": 0,
+  "mcnemar_p": 6.1e-05
+ }
+}
