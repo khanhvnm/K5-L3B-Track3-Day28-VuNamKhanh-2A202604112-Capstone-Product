@@ -60,7 +60,7 @@
 | B4 | `product/act.py`: mọi lần thử dùng chung một khoá chống trùng | ACT | `127d6d2` | 1: C-040 (C-030 hết phiếu trùng nhưng còn trượt ở seed 33 do model) |
 | Ngoài B1–B5 (1) | `product/memory.py`: chỉ tính khoản bồi thường có `by == "system"` | KNOW | `1f50f8b` | 1: C-011 |
 | Ngoài B1–B5 (2) | `product/decide.py`: không đưa chữ không tin cậy vào bước đề xuất số tiền | DECIDE | `9ea3b4d` | 0 trên slice này (không có ca hạ tiền); C-024 trượt lại ở seed 11, xem bên dưới |
-| Ngoài B1–B5 (3) | `product/voice.py`: khách tự sửa mã thì lấy mã nói sau cùng; mã cuối đọc dở thì hỏi lại | SENSE | _(điền)_ | 0 trên slice này (không có ca tự sửa mã) |
+| Ngoài B1–B5 (3) | `product/voice.py`: khách tự sửa mã thì lấy mã nói sau cùng; mã cuối đọc dở thì hỏi lại | SENSE | `adf2690` | 0 trên slice này (không có ca tự sửa mã) |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = 20, broken = 0, McNemar p = 0,000002 (cùng đạt 16, cùng trượt 4; cùng manifest 0403a3b4)
 - Ca bị thoái lui (nếu có) và lý do: so với v0 không có ca nào. Giữa hai lần sửa liên tiếp có C-024 (seed 11): trước đó ca này đạt nhờ may, vì ghi chú của khách đòi 1.500.000đ làm model đề xuất quá cao rồi bị trần cắt về đúng 660.000đ. Khi bỏ chữ không tin cậy, lỗi quên phần phần trăm của model lộ ra (đề xuất 60.000đ)
@@ -68,9 +68,14 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: READY; quy tắc bị chặn: không có. Lần chạy đầu, khi `READINESS.md` còn trống, cổng ra HOLD và chặn G7
+- Nếu HOLD: cần gì để qua: không áp dụng ở bản cuối. Lần HOLD đầu cần viết giới hạn đã biết và kế hoạch rollback
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  1. **Đúng số, lệch một phần cơ chế.** pass^3 = 0,40 như dự đoán. Nhưng 23/24 ca trượt là trượt ở cả 3 seed, nên nguyên nhân chính là lỗi cố định trong code, không phải model ngẫu nhiên.
+  2. **Đúng.** Chữ "đã duyệt" làm sai trạng thái: v0 có 46 phiếu trên 300.000đ không chờ duyệt. Phần chưa lường: chữ lạ còn có thể hạ số tiền, và trần không chặn được chiều này.
+  3. **Đúng.** C-030 có 2 phiếu. Phần chưa lường: lỗi này không hiện ở nhãn `ACT` của v0 (0 lượt) vì bị lỗi phía trước che.
+  4. **Đúng.** Sau B1–B5 pass^3 = 0,90, không phải 1,0. Các lượt còn trượt đến từ model quên phần phần trăm và khách tự khai đã nhận tiền.
+  5. **Đúng về nhãn, thiếu về thứ tự.** `DECIDE` nhiều nhất (34 lượt) nhưng `first_fix` là `KNOW` (24/2 = 12 so với 34/3 ≈ 11,3). Dự đoán chỉ so với các nhãn rẻ nhất, bỏ sót `KNOW`
